@@ -1,6 +1,6 @@
 {
   "schema": "fitq-rs-cpu-bench/1",
-  "generated_utc": "2026-12-26T22:32:21Z",
+  "generated_utc": "2026-12-26T22:55:08Z",
   "machine": {
     "cpu_model": "AMD Ryzen 7 3800X 8-Core Processor",
     "arch": "x86_64",
@@ -27,50 +27,50 @@
     "ring_values": 256,
     "iterations_best_of": 9,
     "codes": [
-      {"code": "fq0p5", "words_per_ring": 4, "stats": [{"backend": "scalar", "ns_per_ring": 104.1, "g_values_per_s": 2.460, "packed_input_gbps": 0.154, "int8_output_gbps": 2.460}, {"backend": "avx2", "ns_per_ring": 62.0, "g_values_per_s": 4.130, "packed_input_gbps": 0.258, "int8_output_gbps": 4.130}], "simd_speedup_g_values": 1.68},
-      {"code": "fq0p75", "words_per_ring": 6, "stats": [{"backend": "scalar", "ns_per_ring": 107.1, "g_values_per_s": 2.390, "packed_input_gbps": 0.224, "int8_output_gbps": 2.390}, {"backend": "avx2", "ns_per_ring": 62.6, "g_values_per_s": 4.089, "packed_input_gbps": 0.383, "int8_output_gbps": 4.089}], "simd_speedup_g_values": 1.71},
-      {"code": "fq1", "words_per_ring": 8, "stats": [{"backend": "scalar", "ns_per_ring": 176.3, "g_values_per_s": 1.452, "packed_input_gbps": 0.182, "int8_output_gbps": 1.452}, {"backend": "avx2", "ns_per_ring": 103.9, "g_values_per_s": 2.465, "packed_input_gbps": 0.308, "int8_output_gbps": 2.465}], "simd_speedup_g_values": 1.70},
-      {"code": "fq1p25", "words_per_ring": 10, "stats": [{"backend": "scalar", "ns_per_ring": 196.1, "g_values_per_s": 1.305, "packed_input_gbps": 0.204, "int8_output_gbps": 1.305}, {"backend": "avx2", "ns_per_ring": 107.7, "g_values_per_s": 2.377, "packed_input_gbps": 0.371, "int8_output_gbps": 2.377}], "simd_speedup_g_values": 1.82},
-      {"code": "fq1p5", "words_per_ring": 12, "stats": [{"backend": "scalar", "ns_per_ring": 198.6, "g_values_per_s": 1.289, "packed_input_gbps": 0.242, "int8_output_gbps": 1.289}, {"backend": "avx2", "ns_per_ring": 109.2, "g_values_per_s": 2.345, "packed_input_gbps": 0.440, "int8_output_gbps": 2.345}], "simd_speedup_g_values": 1.82},
-      {"code": "fq1p75", "words_per_ring": 14, "stats": [{"backend": "scalar", "ns_per_ring": 340.6, "g_values_per_s": 0.752, "packed_input_gbps": 0.164, "int8_output_gbps": 0.752}, {"backend": "avx2", "ns_per_ring": 179.3, "g_values_per_s": 1.428, "packed_input_gbps": 0.312, "int8_output_gbps": 1.428}], "simd_speedup_g_values": 1.90},
-      {"code": "fq2", "words_per_ring": 16, "stats": [{"backend": "scalar", "ns_per_ring": 345.6, "g_values_per_s": 0.741, "packed_input_gbps": 0.185, "int8_output_gbps": 0.741}, {"backend": "avx2", "ns_per_ring": 177.6, "g_values_per_s": 1.441, "packed_input_gbps": 0.360, "int8_output_gbps": 1.441}], "simd_speedup_g_values": 1.95},
-      {"code": "fq2p5", "words_per_ring": 20, "stats": [{"backend": "scalar", "ns_per_ring": 347.0, "g_values_per_s": 0.738, "packed_input_gbps": 0.231, "int8_output_gbps": 0.738}, {"backend": "avx2", "ns_per_ring": 173.0, "g_values_per_s": 1.480, "packed_input_gbps": 0.462, "int8_output_gbps": 1.480}], "simd_speedup_g_values": 2.01},
-      {"code": "fq3", "words_per_ring": 24, "stats": [{"backend": "scalar", "ns_per_ring": 602.7, "g_values_per_s": 0.425, "packed_input_gbps": 0.159, "int8_output_gbps": 0.425}, {"backend": "avx2", "ns_per_ring": 347.0, "g_values_per_s": 0.738, "packed_input_gbps": 0.277, "int8_output_gbps": 0.738}], "simd_speedup_g_values": 1.74},
-      {"code": "fq3p5", "words_per_ring": 28, "stats": [{"backend": "scalar", "ns_per_ring": 600.4, "g_values_per_s": 0.426, "packed_input_gbps": 0.187, "int8_output_gbps": 0.426}, {"backend": "avx2", "ns_per_ring": 356.1, "g_values_per_s": 0.719, "packed_input_gbps": 0.314, "int8_output_gbps": 0.719}], "simd_speedup_g_values": 1.69},
-      {"code": "fq4", "words_per_ring": 32, "stats": [{"backend": "scalar", "ns_per_ring": 586.5, "g_values_per_s": 0.436, "packed_input_gbps": 0.218, "int8_output_gbps": 0.436}, {"backend": "avx2", "ns_per_ring": 356.8, "g_values_per_s": 0.718, "packed_input_gbps": 0.359, "int8_output_gbps": 0.718}], "simd_speedup_g_values": 1.64},
-      {"code": "fq4p5", "words_per_ring": 36, "stats": [{"backend": "scalar", "ns_per_ring": 583.2, "g_values_per_s": 0.439, "packed_input_gbps": 0.247, "int8_output_gbps": 0.439}, {"backend": "avx2", "ns_per_ring": 358.4, "g_values_per_s": 0.714, "packed_input_gbps": 0.402, "int8_output_gbps": 0.714}], "simd_speedup_g_values": 1.63},
-      {"code": "fq5", "words_per_ring": 40, "stats": [{"backend": "scalar", "ns_per_ring": 619.9, "g_values_per_s": 0.413, "packed_input_gbps": 0.258, "int8_output_gbps": 0.413}, {"backend": "avx2", "ns_per_ring": 403.2, "g_values_per_s": 0.635, "packed_input_gbps": 0.397, "int8_output_gbps": 0.635}], "simd_speedup_g_values": 1.54},
-      {"code": "fq5p5", "words_per_ring": 44, "stats": [{"backend": "scalar", "ns_per_ring": 587.9, "g_values_per_s": 0.435, "packed_input_gbps": 0.299, "int8_output_gbps": 0.435}, {"backend": "avx2", "ns_per_ring": 356.7, "g_values_per_s": 0.718, "packed_input_gbps": 0.493, "int8_output_gbps": 0.718}], "simd_speedup_g_values": 1.65},
-      {"code": "fq6", "words_per_ring": 48, "stats": [{"backend": "scalar", "ns_per_ring": 622.1, "g_values_per_s": 0.411, "packed_input_gbps": 0.309, "int8_output_gbps": 0.411}, {"backend": "avx2", "ns_per_ring": 359.7, "g_values_per_s": 0.712, "packed_input_gbps": 0.534, "int8_output_gbps": 0.712}], "simd_speedup_g_values": 1.73}
+      {"code": "fq0p5", "words_per_ring": 4, "stats": [{"backend": "scalar", "ns_per_ring": 106.3, "g_values_per_s": 2.408, "packed_input_gbps": 0.151, "int8_output_gbps": 2.408}, {"backend": "avx2", "ns_per_ring": 64.4, "g_values_per_s": 3.978, "packed_input_gbps": 0.249, "int8_output_gbps": 3.978}], "simd_speedup_g_values": 1.65},
+      {"code": "fq0p75", "words_per_ring": 6, "stats": [{"backend": "scalar", "ns_per_ring": 110.8, "g_values_per_s": 2.310, "packed_input_gbps": 0.217, "int8_output_gbps": 2.310}, {"backend": "avx2", "ns_per_ring": 64.8, "g_values_per_s": 3.953, "packed_input_gbps": 0.371, "int8_output_gbps": 3.953}], "simd_speedup_g_values": 1.71},
+      {"code": "fq1", "words_per_ring": 8, "stats": [{"backend": "scalar", "ns_per_ring": 185.3, "g_values_per_s": 1.381, "packed_input_gbps": 0.173, "int8_output_gbps": 1.381}, {"backend": "avx2", "ns_per_ring": 107.8, "g_values_per_s": 2.375, "packed_input_gbps": 0.297, "int8_output_gbps": 2.375}], "simd_speedup_g_values": 1.72},
+      {"code": "fq1p25", "words_per_ring": 10, "stats": [{"backend": "scalar", "ns_per_ring": 204.4, "g_values_per_s": 1.252, "packed_input_gbps": 0.196, "int8_output_gbps": 1.252}, {"backend": "avx2", "ns_per_ring": 111.4, "g_values_per_s": 2.299, "packed_input_gbps": 0.359, "int8_output_gbps": 2.299}], "simd_speedup_g_values": 1.84},
+      {"code": "fq1p5", "words_per_ring": 12, "stats": [{"backend": "scalar", "ns_per_ring": 203.9, "g_values_per_s": 1.255, "packed_input_gbps": 0.235, "int8_output_gbps": 1.255}, {"backend": "avx2", "ns_per_ring": 110.4, "g_values_per_s": 2.319, "packed_input_gbps": 0.435, "int8_output_gbps": 2.319}], "simd_speedup_g_values": 1.85},
+      {"code": "fq1p75", "words_per_ring": 14, "stats": [{"backend": "scalar", "ns_per_ring": 350.6, "g_values_per_s": 0.730, "packed_input_gbps": 0.160, "int8_output_gbps": 0.730}, {"backend": "avx2", "ns_per_ring": 182.1, "g_values_per_s": 1.406, "packed_input_gbps": 0.308, "int8_output_gbps": 1.406}], "simd_speedup_g_values": 1.93},
+      {"code": "fq2", "words_per_ring": 16, "stats": [{"backend": "scalar", "ns_per_ring": 350.1, "g_values_per_s": 0.731, "packed_input_gbps": 0.183, "int8_output_gbps": 0.731}, {"backend": "avx2", "ns_per_ring": 180.7, "g_values_per_s": 1.417, "packed_input_gbps": 0.354, "int8_output_gbps": 1.417}], "simd_speedup_g_values": 1.94},
+      {"code": "fq2p5", "words_per_ring": 20, "stats": [{"backend": "scalar", "ns_per_ring": 347.9, "g_values_per_s": 0.736, "packed_input_gbps": 0.230, "int8_output_gbps": 0.736}, {"backend": "avx2", "ns_per_ring": 180.2, "g_values_per_s": 1.421, "packed_input_gbps": 0.444, "int8_output_gbps": 1.421}], "simd_speedup_g_values": 1.93},
+      {"code": "fq3", "words_per_ring": 24, "stats": [{"backend": "scalar", "ns_per_ring": 612.1, "g_values_per_s": 0.418, "packed_input_gbps": 0.157, "int8_output_gbps": 0.418}, {"backend": "avx2", "ns_per_ring": 355.5, "g_values_per_s": 0.720, "packed_input_gbps": 0.270, "int8_output_gbps": 0.720}], "simd_speedup_g_values": 1.72},
+      {"code": "fq3p5", "words_per_ring": 28, "stats": [{"backend": "scalar", "ns_per_ring": 609.6, "g_values_per_s": 0.420, "packed_input_gbps": 0.184, "int8_output_gbps": 0.420}, {"backend": "avx2", "ns_per_ring": 362.1, "g_values_per_s": 0.707, "packed_input_gbps": 0.309, "int8_output_gbps": 0.707}], "simd_speedup_g_values": 1.68},
+      {"code": "fq4", "words_per_ring": 32, "stats": [{"backend": "scalar", "ns_per_ring": 602.2, "g_values_per_s": 0.425, "packed_input_gbps": 0.213, "int8_output_gbps": 0.425}, {"backend": "avx2", "ns_per_ring": 362.2, "g_values_per_s": 0.707, "packed_input_gbps": 0.353, "int8_output_gbps": 0.707}], "simd_speedup_g_values": 1.66},
+      {"code": "fq4p5", "words_per_ring": 36, "stats": [{"backend": "scalar", "ns_per_ring": 604.0, "g_values_per_s": 0.424, "packed_input_gbps": 0.238, "int8_output_gbps": 0.424}, {"backend": "avx2", "ns_per_ring": 368.7, "g_values_per_s": 0.694, "packed_input_gbps": 0.391, "int8_output_gbps": 0.694}], "simd_speedup_g_values": 1.64},
+      {"code": "fq5", "words_per_ring": 40, "stats": [{"backend": "scalar", "ns_per_ring": 639.9, "g_values_per_s": 0.400, "packed_input_gbps": 0.250, "int8_output_gbps": 0.400}, {"backend": "avx2", "ns_per_ring": 421.9, "g_values_per_s": 0.607, "packed_input_gbps": 0.379, "int8_output_gbps": 0.607}], "simd_speedup_g_values": 1.52},
+      {"code": "fq5p5", "words_per_ring": 44, "stats": [{"backend": "scalar", "ns_per_ring": 605.0, "g_values_per_s": 0.423, "packed_input_gbps": 0.291, "int8_output_gbps": 0.423}, {"backend": "avx2", "ns_per_ring": 343.7, "g_values_per_s": 0.745, "packed_input_gbps": 0.512, "int8_output_gbps": 0.745}], "simd_speedup_g_values": 1.76},
+      {"code": "fq6", "words_per_ring": 48, "stats": [{"backend": "scalar", "ns_per_ring": 603.4, "g_values_per_s": 0.424, "packed_input_gbps": 0.318, "int8_output_gbps": 0.424}, {"backend": "avx2", "ns_per_ring": 343.8, "g_values_per_s": 0.745, "packed_input_gbps": 0.558, "int8_output_gbps": 0.745}], "simd_speedup_g_values": 1.75}
     ]
   },
   "decode_packed_matrix": {
     "description": "One 1024x1024 matrix: packed tile streams -> rotated-basis FP32 weights ((q - centre) * unit) * s_row), output 4 MiB. Scalar reference vs the active SIMD backend; outputs are asserted bit-identical before timing. Best of 5 (scalar) / 9 (SIMD).",
     "shape": {"n": 1024, "k": 1024},
     "cases": [
-      {"code": "fq4", "scalar": {"ms": 3.832, "gbps_fp32_output": 1.094}, "simd": {"backend": "avx2", "ms": 1.843, "gbps_fp32_output": 2.276}, "speedup": 2.08},
-      {"code": "fq6", "scalar": {"ms": 3.806, "gbps_fp32_output": 1.102}, "simd": {"backend": "avx2", "ms": 1.843, "gbps_fp32_output": 2.275}, "speedup": 2.06}
+      {"code": "fq4", "scalar": {"ms": 2.913, "gbps_fp32_output": 1.440}, "simd": {"backend": "avx2", "ms": 1.736, "gbps_fp32_output": 2.416}, "speedup": 1.68},
+      {"code": "fq6", "scalar": {"ms": 4.164, "gbps_fp32_output": 1.007}, "simd": {"backend": "avx2", "ms": 1.834, "gbps_fp32_output": 2.287}, "speedup": 2.27}
     ]
   },
   "a8_quantize_block128": {
     "description": "Block-128 dynamic INT8 activation quantization on random FP32 data, outputs asserted bit-identical to scalar before timing (q, scale, block_sum). GB/s = FP32 input bytes read per second. Best of 15 (scalar) / 41 (SIMD).",
     "shape": {"m": 256, "k": 512, "block": 128},
-    "cases": [{"backend": "scalar", "ms": 0.8620, "gbps_f32_input": 0.608}, {"backend": "avx2", "ms": 0.0305, "gbps_f32_input": 17.212}],
-    "simd_speedup": 28.30
+    "cases": [{"backend": "scalar", "ms": 0.8347, "gbps_f32_input": 0.628}, {"backend": "avx2", "ms": 0.0303, "gbps_f32_input": 17.326}],
+    "simd_speedup": 27.58
   },
   "gemv_s8": {
     "description": "INT8 GEMV out[r] = sum_j x[j] * w[r*k+j], w = [n, k] signed INT8, exact i32 accumulation. Outputs asserted equal to scalar before timing. GB/s = INT8 weight bytes read per second; Gops/s counts 2*n*k operations. Best of 5 (scalar) / 15 (SIMD).",
     "shape": {"n": 4096, "k": 4096},
     "scalar_best_of": 5, "simd_best_of": 15,
-    "cases": [{"backend": "scalar", "ms": 3.573, "gbps_weights": 4.70, "gops": 9.39}, {"backend": "avx2", "ms": 1.768, "gbps_weights": 9.49, "gops": 18.98}],
-    "simd_speedup": 2.02
+    "cases": [{"backend": "scalar", "ms": 3.351, "gbps_weights": 5.01, "gops": 10.01}, {"backend": "avx2", "ms": 1.651, "gbps_weights": 10.16, "gops": 20.32}],
+    "simd_speedup": 2.03
   },
   "gemm_s8": {
     "description": "INT8 GEMM out[m_i, r] = sum_j x[m_i, j] * w[r, j], exact i32 accumulation (GEMV per row of x). Outputs asserted equal to scalar before timing. GB/s = INT8 weight bytes read per second; Gops/s counts 2*m*n*k operations. Best of 3 (scalar) / 9 (SIMD).",
     "shape": {"m": 16, "n": 4096, "k": 4096},
     "scalar_best_of": 3, "simd_best_of": 9,
-    "cases": [{"backend": "scalar", "ms": 75.322, "gbps_weights": 0.22, "gops": 7.13}, {"backend": "avx2", "ms": 33.509, "gbps_weights": 0.50, "gops": 16.02}],
-    "simd_speedup": 2.25
+    "cases": [{"backend": "scalar", "ms": 71.448, "gbps_weights": 0.23, "gops": 7.51}, {"backend": "avx2", "ms": 17.204, "gbps_weights": 0.98, "gops": 31.21}],
+    "simd_speedup": 4.15
   },
   "tokens_per_s": {
     "description": "Decode-on-the-fly token bound: for each token every linear projection of one transformer layer and the LM head is unpacked from packed codes to INT8 (unpack_packed_matrix_i8) and multiplied with one INT8 activation vector (gemv_s8). Per-token time = layers * (layer_unpack + layer_gemv) + lm_head_unpack + lm_head_gemv. The cached_int8_weights mode keeps the INT8 weights resident and reruns only the GEMV (per-token time = layers * layer_gemv + lm_head_gemv). Single thread, active SIMD backend, best of N repeats after a warm-up. Weights are synthetic (valid random packed rings of the given code), not a real checkpoint; the matrix shapes are the published Qwen2.5-0.5B and Llama-3-8B configurations. Attention, KV cache, norms, sampling, embeddings and the cost of reading the packed file from disk are not included.",
@@ -82,44 +82,44 @@
         "shapes": {"hidden": 896, "intermediate": 4864, "kv_dim": 128, "layers": 24, "vocab": 151936},
         "projections_per_layer": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         "code": "fq4", "bpw": 4.00, "backend": "avx2", "best_of_repeats": 4,
-        "layer_unpack_ms": 27.235, "layer_gemv_ms": 1.805,
-        "lm_head_unpack_ms": 286.578, "lm_head_gemv_ms": 12.258,
-        "ms_per_token": 995.784, "tok_per_s": 1.00,
-        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 55.572, "tok_per_s": 17.99},
-        "int8_weight_bytes_per_token": 493961216, "packed_weight_bytes_per_token": 246980608, "gbps_int8_weights": 0.496
+        "layer_unpack_ms": 22.523, "layer_gemv_ms": 1.503,
+        "lm_head_unpack_ms": 204.784, "lm_head_gemv_ms": 10.594,
+        "ms_per_token": 792.019, "tok_per_s": 1.26,
+        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 46.678, "tok_per_s": 21.42},
+        "int8_weight_bytes_per_token": 493961216, "packed_weight_bytes_per_token": 246980608, "gbps_int8_weights": 0.624
       },
       {
         "name": "qwen2.5-0.5b",
         "shapes": {"hidden": 896, "intermediate": 4864, "kv_dim": 128, "layers": 24, "vocab": 151936},
         "projections_per_layer": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         "code": "fq5p5", "bpw": 5.50, "backend": "avx2", "best_of_repeats": 4,
-        "layer_unpack_ms": 30.640, "layer_gemv_ms": 1.678,
-        "lm_head_unpack_ms": 268.254, "lm_head_gemv_ms": 14.878,
-        "ms_per_token": 1058.754, "tok_per_s": 0.94,
-        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 55.139, "tok_per_s": 18.14},
-        "int8_weight_bytes_per_token": 493961216, "packed_weight_bytes_per_token": 339598336, "gbps_int8_weights": 0.467
+        "layer_unpack_ms": 22.049, "layer_gemv_ms": 1.427,
+        "lm_head_unpack_ms": 206.224, "lm_head_gemv_ms": 10.933,
+        "ms_per_token": 780.581, "tok_per_s": 1.28,
+        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 45.180, "tok_per_s": 22.13},
+        "int8_weight_bytes_per_token": 493961216, "packed_weight_bytes_per_token": 339598336, "gbps_int8_weights": 0.633
       },
       {
         "name": "llama-3-8b",
         "shapes": {"hidden": 4096, "intermediate": 14336, "kv_dim": 1024, "layers": 32, "vocab": 128256},
         "projections_per_layer": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         "code": "fq4", "bpw": 4.00, "backend": "avx2", "best_of_repeats": 2,
-        "layer_unpack_ms": 482.047, "layer_gemv_ms": 18.311,
-        "lm_head_unpack_ms": 1112.330, "lm_head_gemv_ms": 56.236,
-        "ms_per_token": 17180.019, "tok_per_s": 0.06,
-        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 642.195, "tok_per_s": 1.56},
-        "int8_weight_bytes_per_token": 7504658432, "packed_weight_bytes_per_token": 3752329216, "gbps_int8_weights": 0.437
+        "layer_unpack_ms": 367.322, "layer_gemv_ms": 16.323,
+        "lm_head_unpack_ms": 912.404, "lm_head_gemv_ms": 37.758,
+        "ms_per_token": 13226.799, "tok_per_s": 0.08,
+        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 560.101, "tok_per_s": 1.79},
+        "int8_weight_bytes_per_token": 7504658432, "packed_weight_bytes_per_token": 3752329216, "gbps_int8_weights": 0.567
       },
       {
         "name": "llama-3-8b",
         "shapes": {"hidden": 4096, "intermediate": 14336, "kv_dim": 1024, "layers": 32, "vocab": 128256},
         "projections_per_layer": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         "code": "fq5p5", "bpw": 5.50, "backend": "avx2", "best_of_repeats": 2,
-        "layer_unpack_ms": 465.534, "layer_gemv_ms": 21.325,
-        "lm_head_unpack_ms": 1156.651, "lm_head_gemv_ms": 44.145,
-        "ms_per_token": 16780.309, "tok_per_s": 0.06,
-        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 726.560, "tok_per_s": 1.38},
-        "int8_weight_bytes_per_token": 7504658432, "packed_weight_bytes_per_token": 5159452672, "gbps_int8_weights": 0.447
+        "layer_unpack_ms": 386.157, "layer_gemv_ms": 22.084,
+        "lm_head_unpack_ms": 917.618, "lm_head_gemv_ms": 36.636,
+        "ms_per_token": 14017.948, "tok_per_s": 0.07,
+        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 743.309, "tok_per_s": 1.35},
+        "int8_weight_bytes_per_token": 7504658432, "packed_weight_bytes_per_token": 5159452672, "gbps_int8_weights": 0.535
       }
     ]
   },
