@@ -1,6 +1,6 @@
 {
   "schema": "fitq-rs-cpu-bench/1",
-  "generated_utc": "2026-12-29T00:07:17Z",
+  "generated_utc": "2026-12-26T22:32:21Z",
   "machine": {
     "cpu_model": "AMD Ryzen 7 3800X 8-Core Processor",
     "arch": "x86_64",
@@ -85,7 +85,7 @@
         "layer_unpack_ms": 27.235, "layer_gemv_ms": 1.805,
         "lm_head_unpack_ms": 286.578, "lm_head_gemv_ms": 12.258,
         "ms_per_token": 995.784, "tok_per_s": 1.00,
-        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 55.572, "tok_per_s": 18.00},
+        "cached_int8_weights": {"description": "same layer and LM head, but the INT8 weights stay resident: only the GEMV runs per token", "ms_per_token": 55.572, "tok_per_s": 17.99},
         "int8_weight_bytes_per_token": 493961216, "packed_weight_bytes_per_token": 246980608, "gbps_int8_weights": 0.496
       },
       {
@@ -129,7 +129,7 @@
   },
   "not_measured": [
     "AVX-512 kernel throughput: this CPU has no AVX-512, so the AVX-512 kernels are compile-checked only (see backends.compiled_not_executed).",
-    "NEON kernel throughput: these builds run on x86_64; the NEON kernels are compile-checked with cargo check --target aarch64-unknown-linux-gnu only.",
+    "NEON kernel throughput: these builds run on x86_64; the NEON kernels are compile-checked only (see backends.compiled_not_executed).",
     "C99 scalar reference comparison: no C99 reference decoder exists upstream at the pinned commit.",
     "Real model checkpoints: token throughput uses synthetic packed weights with published matrix shapes (no Qwen or Llama checkpoint is committed or downloaded).",
     "Multi-threaded scaling: every number is single-threaded."
