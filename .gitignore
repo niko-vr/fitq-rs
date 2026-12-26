@@ -1,6 +1,7 @@
 /target
 Cargo.lock
-# Official conformance vectors are fetched on demand: scripts/fetch_vectors.sh
+# Upstream spec and official conformance vectors are fetched on demand: scripts/fetch_vectors.sh
 /vectors_v2/
+/FORMAT.md
 __pycache__/
 *.pyc
