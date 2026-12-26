@@ -1,0 +1,19 @@
+[package]
+name = "fitq-rs-capi"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "C ABI (cdylib and staticlib) for the fitq-rs FITQ 2.0 decoder"
+repository = "https://github.com/niko-vr/fitq-rs"
+publish = false
+
+[features]
+default = ["std"]
+std = ["fitq-rs/std"]
+
+[dependencies]
+fitq-rs = { path = "..", default-features = false }
+
+[lib]
+name = "fitq_rs"
+crate-type = ["cdylib", "staticlib"]

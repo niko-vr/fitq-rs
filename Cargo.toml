@@ -1,1 +1,39 @@
-PLACEHOLDER
+[package]
+name = "fitq-rs"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency Rust decoder and conformance suite for FITQ 2.0 quantized weights (0.5-6 bpw trellis codes, sharded safetensors, Hadamard rotations)"
+repository = "https://github.com/niko-vr/fitq-rs"
+readme = "README.md"
+keywords = ["quantization", "fitq", "llm", "safetensors", "decoder"]
+categories = ["compression", "science"]
+
+[features]
+default = ["std"]
+std = []
+
+[lib]
+name = "fitq_rs"
+path = "src/lib.rs"
+
+[[bench]]
+name = "decode"
+harness = false
+
+[[bin]]
+name = "fitq_rs_bench"
+path = "src/bin/fitq_rs_bench/main.rs"
+required-features = ["std"]
+
+[workspace]
+members = ["capi"]
+default-members = [".", "capi"]
+
+# `panic = "abort"` keeps the no_std `fitq-rs-capi` build linkable without a
+# standard library (and is the usual choice for a C shared library anyway).
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"

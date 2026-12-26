@@ -48,6 +48,7 @@ pub mod hadamard;
 pub mod json;
 pub mod math;
 pub mod sha256;
+pub mod simd;
 
 #[cfg(feature = "std")]
 pub mod file;
@@ -60,6 +61,9 @@ pub use decode::{
     unrotate_matrix, unrotate_output, A8,
 };
 pub use error::Error;
+pub use simd::{
+    a8_quantize_block128 as a8_quantize_block128_simd, active_backend, available_backends, Backend,
+};
 
 #[cfg(feature = "std")]
 pub use file::{Decoded, FitqFile, Kind, Stored, TensorRecord};
