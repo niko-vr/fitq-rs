@@ -353,8 +353,15 @@ fn read_plain(words: &[u32], start: usize, l: usize) -> u32 {
 /// Extract the `l`-bit MSB-first tail-biting window for step `t` of a ring
 /// with `b_bits = ns * ks_c` stream bits.
 #[inline]
-fn window_bits(words: &[u32], b_bits: usize, t: usize, ks_c: usize, l: usize) -> u32 {
+pub(crate) fn window_bits(words: &[u32], b_bits: usize, t: usize, ks_c: usize, l: usize) -> u32 {
     let start = ((t + 1) * ks_c + b_bits - l) % b_bits;
+    window_at(words, b_bits, start, l)
+}
+
+/// Read the `l`-bit MSB-first tail-biting window starting at bit `start` of a
+/// ring with `b_bits` stream bits (`0 <= start < b_bits`).
+#[inline]
+pub(crate) fn window_at(words: &[u32], b_bits: usize, start: usize, l: usize) -> u32 {
     if start + l <= b_bits {
         read_plain(words, start, l)
     } else {
@@ -368,7 +375,7 @@ fn window_bits(words: &[u32], b_bits: usize, t: usize, ks_c: usize, l: usize) ->
 /// Four byte-lane fine values of step `t` (byte `e` holds lane `e`), from the
 /// planar fine words `fine` (FORMAT.md section 3).
 #[inline]
-fn fine_lanes(fine: &[u32], t: usize, f_bits: usize) -> u32 {
+pub(crate) fn fine_lanes(fine: &[u32], t: usize, f_bits: usize) -> u32 {
     match f_bits {
         1 => (fine[t >> 3] >> (t & 7)) & 0x0101_0101,
         2 => (fine[t >> 2] >> (2 * (t & 3))) & 0x0303_0303,
