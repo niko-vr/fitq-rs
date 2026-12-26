@@ -129,7 +129,7 @@
   },
   "not_measured": [
     "AVX-512 kernel throughput: this CPU has no AVX-512, so the AVX-512 kernels are compile-checked only (see backends.compiled_not_executed).",
-    "NEON kernel throughput: these builds run on x86_64; the NEON kernels are compile-checked only (see backends.compiled_not_executed).",
+    "NEON kernel throughput: these builds run on x86_64; the NEON kernels are compile-checked with cargo check --target aarch64-unknown-linux-gnu only.",
     "C99 scalar reference comparison: no C99 reference decoder exists upstream at the pinned commit.",
     "Real model checkpoints: token throughput uses synthetic packed weights with published matrix shapes (no Qwen or Llama checkpoint is committed or downloaded).",
     "Multi-threaded scaling: every number is single-threaded."
