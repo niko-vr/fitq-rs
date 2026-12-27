@@ -336,6 +336,7 @@ fn check_matrix_shape(spec: &CodeSpec, streams: &[u32], n: usize, k: usize, out_
 /// weights with the active backend: SIMD ring unpack plus SIMD
 /// `((q - centre) * unit) * s_row` dequantization. Bit-identical to
 /// [`crate::decode::decode_packed_matrix`].
+#[allow(clippy::too_many_arguments)]
 pub fn decode_packed_matrix(
     spec: &CodeSpec,
     streams: &[u32],
@@ -418,7 +419,7 @@ pub fn a8_quantize_block128_with(
     k: usize,
     block: usize,
 ) -> Result<A8, Error> {
-    if block == 0 || k % block != 0 || x_rot.len() != m * k {
+    if block == 0 || !k.is_multiple_of(block) || x_rot.len() != m * k {
         return Err(Error::format(alloc::format!(
             "A8: K={} is not divisible by block size {} or input has the wrong size",
             k, block
