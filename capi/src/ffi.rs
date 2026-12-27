@@ -72,6 +72,11 @@ pub extern "C" fn fitq_rs_last_error() -> *const c_char {
 
 /// `fitq_rs_open`: open and fully verify a FITQ 2.0 checkpoint folder (or its
 /// `fitq_manifest.json`). Returns `NULL` on error and sets the last error.
+///
+/// # Safety
+///
+/// `path` must be `NULL` or point to a NUL-terminated C string. The returned
+/// handle must be released with `fitq_rs_close` and not used afterwards.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_open(path: *const c_char) -> *mut FitqHandle {
     if path.is_null() {
@@ -102,6 +107,11 @@ pub unsafe extern "C" fn fitq_rs_open(path: *const c_char) -> *mut FitqHandle {
 
 /// `fitq_rs_close`: release a handle. `NULL` and already closed handles are
 /// not valid; calling with `NULL` is a no-op.
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a handle returned by `fitq_rs_open` that has not been
+/// closed yet, and it must not be used again after this call.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_close(h: *mut FitqHandle) {
     if !h.is_null() {
@@ -110,6 +120,10 @@ pub unsafe extern "C" fn fitq_rs_close(h: *mut FitqHandle) {
 }
 
 /// `fitq_rs_tensor_count`: number of tensors in the checkpoint (0 for `NULL`).
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle returned by `fitq_rs_open`.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_tensor_count(h: *const FitqHandle) -> usize {
     if h.is_null() {
@@ -121,12 +135,17 @@ pub unsafe extern "C" fn fitq_rs_tensor_count(h: *const FitqHandle) -> usize {
 /// `fitq_rs_tensor_name`: tensor name by sorted index, or `NULL` when `index`
 /// is out of range. The string is owned by the handle and stays valid until
 /// `fitq_rs_close`.
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle returned by `fitq_rs_open`.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_tensor_name(h: *const FitqHandle, index: usize) -> *const c_char {
     if h.is_null() {
         return null();
     }
-    match (&(*h).names).get(index) {
+    let handle = &*h;
+    match handle.names.get(index) {
         Some(n) => n.as_ptr(),
         None => null(),
     }
@@ -134,6 +153,10 @@ pub unsafe extern "C" fn fitq_rs_tensor_name(h: *const FitqHandle, index: usize)
 
 /// `fitq_rs_weights_sha256`: layout-invariant `meta.weights_sha256` as a
 /// NUL-terminated hex string owned by the handle, or `NULL` for `NULL`.
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle returned by `fitq_rs_open`.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_weights_sha256(h: *const FitqHandle) -> *const c_char {
     if h.is_null() {
@@ -145,6 +168,12 @@ pub unsafe extern "C" fn fitq_rs_weights_sha256(h: *const FitqHandle) -> *const 
 /// `fitq_rs_tensor_dims`: write the tensor shape into `dims[0..rank]` and
 /// return `rank` (>= 1). Returns `-1` and sets the last error on failure
 /// (unknown tensor, `dims_len` too small).
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle; `name` must be `NULL` or a
+/// NUL-terminated C string; `dims` must be `NULL` or point to at least
+/// `dims_len` writable `u64` slots.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_tensor_dims(
     h: *const FitqHandle,
@@ -183,6 +212,12 @@ pub unsafe extern "C" fn fitq_rs_tensor_dims(
 /// (`out_len` floats, row-major, bit-exact with the Rust API). Returns `0` on
 /// success, `-1` and sets the last error on failure (unknown tensor, decode
 /// error, `out_len` mismatch, `NULL` buffer).
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle; `name` must be `NULL` or a
+/// NUL-terminated C string; `out` must be `NULL` or point to at least
+/// `out_len` writable `f32` slots.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_decode_f32(
     h: *const FitqHandle,
@@ -228,6 +263,12 @@ pub unsafe extern "C" fn fitq_rs_decode_f32(
 /// bits; for `exact`: raw dtype bytes) into `out[0..out_len]`. Returns `0` on
 /// success, `-1` and sets the last error on failure (including `out_len`
 /// mismatch, where the message names the required size).
+///
+/// # Safety
+///
+/// `h` must be `NULL` or a live handle; `name` must be `NULL` or a
+/// NUL-terminated C string; `out` must be `NULL` or point to at least
+/// `out_len` writable bytes.
 #[no_mangle]
 pub unsafe extern "C" fn fitq_rs_decode_u8(
     h: *const FitqHandle,

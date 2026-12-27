@@ -30,11 +30,3 @@ required-features = ["std"]
 [workspace]
 members = ["capi"]
 default-members = [".", "capi"]
-
-# `panic = "abort"` keeps the no_std `fitq-rs-capi` build linkable without a
-# standard library (and is the usual choice for a C shared library anyway).
-[profile.dev]
-panic = "abort"
-
-[profile.release]
-panic = "abort"
