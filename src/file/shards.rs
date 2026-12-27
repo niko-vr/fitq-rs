@@ -4,6 +4,10 @@
 
 use super::*;
 
+/// Shard entries (offsets relative to the data buffer) and pad spans
+/// (absolute file offsets).
+type ShardHeader = (BTreeMap<String, StEntry>, Vec<(usize, usize)>);
+
 /// Read and validate one safetensors shard header; returns entries (offsets
 /// relative to the data buffer), pad spans (absolute file offsets) and
 /// verifies alignment, contiguity and `__metadata__`.
@@ -12,7 +16,7 @@ pub(super) fn read_shard_header(
     sz: usize,
     label: &str,
     want_data_offset: usize,
-) -> Result<(BTreeMap<String, StEntry>, Vec<(usize, usize)>), Error> {
+) -> Result<ShardHeader, Error> {
     use std::io::{Read, Seek, SeekFrom};
     if sz < 8 {
         return Err(Error::refused(
@@ -20,7 +24,7 @@ pub(super) fn read_shard_header(
             format!("shard {:?} shorter than 8 bytes", label),
         ));
     }
-    if sz % SHARD_ALIGN != 0 {
+    if !sz.is_multiple_of(SHARD_ALIGN) {
         return Err(Error::refused(
             "meta.shards",
             format!("shard {:?} size {} is not a multiple of {}", label, sz, SHARD_ALIGN),
@@ -37,7 +41,7 @@ pub(super) fn read_shard_header(
         ));
     }
     let doff = 8 + hlen;
-    if doff % ALIGN != 0 {
+    if !doff.is_multiple_of(ALIGN) {
         return Err(Error::refused(
             "meta.shards",
             format!(
