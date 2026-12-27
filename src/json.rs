@@ -498,10 +498,13 @@ pub fn write_escaped(s: &str, out: &mut String) {
     out.push('"');
 }
 
+/// Member name and byte span `(start, end)` of one JSON object member.
+pub type MemberSpan = (String, (usize, usize));
+
 /// Byte spans `(start, end)` of the member values of the JSON object whose
 /// opening `{` is at `start` in `bytes`. Used to blank `meta.signature`
 /// without re-encoding the manifest.
-pub fn object_spans(bytes: &[u8], start: usize) -> Result<Vec<(String, (usize, usize))>, Error> {
+pub fn object_spans(bytes: &[u8], start: usize) -> Result<Vec<MemberSpan>, Error> {
     let mut p = Parser { b: bytes, pos: start };
     p.skip_ws();
     p.expect(b'{')?;
@@ -530,7 +533,7 @@ pub fn object_spans(bytes: &[u8], start: usize) -> Result<Vec<(String, (usize, u
 }
 
 /// Find the byte span of a member value in an object given its member spans.
-pub fn span_of<'a>(spans: &'a [(String, (usize, usize))], key: &str) -> Option<(usize, usize)> {
+pub fn span_of(spans: &[MemberSpan], key: &str) -> Option<(usize, usize)> {
     spans
         .iter()
         .find(|(k, _)| k == key)
