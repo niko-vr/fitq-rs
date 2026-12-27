@@ -3,7 +3,7 @@
 //! C ABI smoke tests. The functions are declared as `extern "C"` here and
 //! called through the exported `fitq_rs_*` symbols of this crate.
 
-use std::ffi::{CStr, CString};
+use std::ffi::{c_char, CStr, CString};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -15,20 +15,20 @@ struct Handle {
 }
 
 extern "C" {
-    fn fitq_rs_version() -> *const i8;
-    fn fitq_rs_last_error() -> *const i8;
+    fn fitq_rs_version() -> *const c_char;
+    fn fitq_rs_last_error() -> *const c_char;
     fn fitq_rs_active_backend() -> u32;
-    fn fitq_rs_open(path: *const i8) -> *mut Handle;
+    fn fitq_rs_open(path: *const c_char) -> *mut Handle;
     fn fitq_rs_close(h: *mut Handle);
     fn fitq_rs_tensor_count(h: *const Handle) -> usize;
-    fn fitq_rs_tensor_name(h: *const Handle, index: usize) -> *const i8;
-    fn fitq_rs_weights_sha256(h: *const Handle) -> *const i8;
-    fn fitq_rs_tensor_dims(h: *const Handle, name: *const i8, dims: *mut u64, dims_len: usize) -> i32;
-    fn fitq_rs_decode_f32(h: *const Handle, name: *const i8, out: *mut f32, out_len: usize) -> i32;
-    fn fitq_rs_decode_u8(h: *const Handle, name: *const i8, out: *mut u8, out_len: usize) -> i32;
+    fn fitq_rs_tensor_name(h: *const Handle, index: usize) -> *const c_char;
+    fn fitq_rs_weights_sha256(h: *const Handle) -> *const c_char;
+    fn fitq_rs_tensor_dims(h: *const Handle, name: *const c_char, dims: *mut u64, dims_len: usize) -> i32;
+    fn fitq_rs_decode_f32(h: *const Handle, name: *const c_char, out: *mut f32, out_len: usize) -> i32;
+    fn fitq_rs_decode_u8(h: *const Handle, name: *const c_char, out: *mut u8, out_len: usize) -> i32;
 }
 
-fn cstr(p: *const i8) -> String {
+fn cstr(p: *const c_char) -> String {
     assert!(!p.is_null(), "unexpected NULL string");
     unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned()
 }
@@ -139,12 +139,7 @@ fn c_abi_open_decode_matches_rust() {
 }
 
 fn find_cc() -> Option<&'static str> {
-    for cc in ["cc", "gcc", "clang"] {
-        if Command::new(cc).arg("--version").output().map(|o| o.status.success()).unwrap_or(false) {
-            return Some(cc);
-        }
-    }
-    None
+    ["cc", "gcc", "clang"].into_iter().find(|&cc| Command::new(cc).arg("--version").output().map(|o| o.status.success()).unwrap_or(false)).map(|v| v as _)
 }
 
 #[test]
@@ -181,6 +176,7 @@ fn c_example_compiles_and_runs() {
         return;
     };
     let output = Command::new(&out_bin)
+        .env_remove("LD_LIBRARY_PATH")
         .arg(&dir)
         .arg(PACKED_TENSOR)
         .output()
@@ -195,7 +191,11 @@ fn c_example_compiles_and_runs() {
     println!("C example built with {} and ran:\n{}", cc, stdout.trim());
 
     // Also run the auto-pick path (no tensor name argument).
-    let output = Command::new(&out_bin).arg(&dir).output().expect("run the C example");
+    let output = Command::new(&out_bin)
+        .env_remove("LD_LIBRARY_PATH")
+        .arg(&dir)
+        .output()
+        .expect("run the C example");
     assert!(output.status.success(), "C example (auto-pick) failed: {}", String::from_utf8_lossy(&output.stderr));
     let _ = Path::new(&out_bin);
 }

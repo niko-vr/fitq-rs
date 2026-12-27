@@ -5,44 +5,12 @@
 //! `cargo build --release` at the repository root produces
 //! `target/release/libfitq_rs.so` and `target/release/libfitq_rs.a`.
 //!
-//! With `--no-default-features` this crate still builds as a `no_std` cdylib
-//! and staticlib, exporting only [`fitq_rs_active_backend`]; the file reader
-//! and the decoding functions need the default `std` feature.
-
-#![cfg_attr(not(feature = "std"), no_std)]
-
-#[cfg(not(feature = "std"))]
-#[panic_handler]
-fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
-    loop {}
-}
-
-// The `no_std` cdylib still links the `alloc` crate through `fitq-rs`. This
-// stub allocator satisfies the link (nothing in the `no_std` build allocates)
-// and returns null if something ever tries to.
-#[cfg(not(feature = "std"))]
-mod no_std_alloc {
-    use core::alloc::{GlobalAlloc, Layout};
-    use core::ptr::null_mut;
-
-    struct NeverAlloc;
-
-    unsafe impl GlobalAlloc for NeverAlloc {
-        unsafe fn alloc(&self, _layout: Layout) -> *mut u8 {
-            null_mut()
-        }
-        unsafe fn dealloc(&self, _ptr: *mut u8, _layout: Layout) {}
-        unsafe fn realloc(&self, _ptr: *mut u8, _layout: Layout, _new_size: usize) -> *mut u8 {
-            null_mut()
-        }
-        unsafe fn alloc_zeroed(&self, _layout: Layout) -> *mut u8 {
-            null_mut()
-        }
-    }
-
-    #[global_allocator]
-    static ALLOC: NeverAlloc = NeverAlloc;
-}
+//! With `--no-default-features` this crate still builds as a cdylib and
+//! staticlib, exporting only [`fitq_rs_active_backend`]; the file reader and
+//! the decoding functions need the default `std` feature. Panics unwind (no
+//! `panic = "abort"` profile), so the `catch_unwind` guard in the full C ABI
+//! turns a Rust panic into an error return instead of aborting the host
+//! process.
 
 /// Active SIMD backend: `0` scalar, `1` AVX2, `2` AVX-512, `3` NEON.
 ///

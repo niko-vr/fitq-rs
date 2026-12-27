@@ -155,44 +155,65 @@ pub fn exact_to_f32(dtype: DType, raw: &[u8]) -> alloc::vec::Vec<f32> {
         DType::U8 => out.extend(raw.iter().map(|&b| b as f32)),
         DType::I8 => out.extend(raw.iter().map(|&b| (b as i8) as f32)),
         DType::U16 => out.extend(
-            raw.chunks_exact(2)
-                .map(|c| u16::from_le_bytes([c[0], c[1]]) as f32),
+            raw.as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| u16::from_le_bytes(*c) as f32),
         ),
         DType::I16 => out.extend(
-            raw.chunks_exact(2)
-                .map(|c| i16::from_le_bytes([c[0], c[1]]) as f32),
+            raw.as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| i16::from_le_bytes(*c) as f32),
         ),
         DType::U32 => out.extend(
-            raw.chunks_exact(4)
-                .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f32),
+            raw.as_chunks::<4>()
+                .0
+                .iter()
+                .map(|c| u32::from_le_bytes(*c) as f32),
         ),
         DType::I32 => out.extend(
-            raw.chunks_exact(4)
-                .map(|c| i32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f32),
+            raw.as_chunks::<4>()
+                .0
+                .iter()
+                .map(|c| i32::from_le_bytes(*c) as f32),
         ),
         DType::U64 => out.extend(
-            raw.chunks_exact(8)
-                .map(|c| u64::from_le_bytes(c.try_into().unwrap()) as f32),
+            raw.as_chunks::<8>()
+                .0
+                .iter()
+                .map(|c| u64::from_le_bytes(*c) as f32),
         ),
         DType::I64 => out.extend(
-            raw.chunks_exact(8)
-                .map(|c| i64::from_le_bytes(c.try_into().unwrap()) as f32),
+            raw.as_chunks::<8>()
+                .0
+                .iter()
+                .map(|c| i64::from_le_bytes(*c) as f32),
         ),
         DType::F16 => out.extend(
-            raw.chunks_exact(2)
-                .map(|c| f16_to_f32(u16::from_le_bytes([c[0], c[1]]))),
+            raw.as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| f16_to_f32(u16::from_le_bytes(*c))),
         ),
         DType::BF16 => out.extend(
-            raw.chunks_exact(2)
-                .map(|c| bf16_to_f32(u16::from_le_bytes([c[0], c[1]]))),
+            raw.as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| bf16_to_f32(u16::from_le_bytes(*c))),
         ),
         DType::F32 => out.extend(
-            raw.chunks_exact(4)
-                .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])),
+            raw.as_chunks::<4>()
+                .0
+                .iter()
+                .copied()
+                .map(f32::from_le_bytes),
         ),
         DType::F64 => out.extend(
-            raw.chunks_exact(8)
-                .map(|c| f64::from_le_bytes(c.try_into().unwrap()) as f32),
+            raw.as_chunks::<8>()
+                .0
+                .iter()
+                .map(|c| f64::from_le_bytes(*c) as f32),
         ),
         DType::F8E4M3 => out.extend(raw.iter().map(|&b| f8_e4m3_to_f32(b))),
         DType::F8E5M2 => out.extend(raw.iter().map(|&b| f8_e5m2_to_f32(b))),
@@ -202,22 +223,29 @@ pub fn exact_to_f32(dtype: DType, raw: &[u8]) -> alloc::vec::Vec<f32> {
 
 /// Read FP32 little-endian values from bytes.
 pub fn read_f32_le(raw: &[u8]) -> alloc::vec::Vec<f32> {
-    raw.chunks_exact(4)
-        .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+    raw.as_chunks::<4>()
+        .0
+        .iter()
+        .copied()
+        .map(f32::from_le_bytes)
         .collect()
 }
 
 /// Read FP16 little-endian values and widen them to FP32.
 pub fn read_f16_as_f32_le(raw: &[u8]) -> alloc::vec::Vec<f32> {
-    raw.chunks_exact(2)
-        .map(|c| f16_to_f32(u16::from_le_bytes([c[0], c[1]])))
+    raw.as_chunks::<2>()
+        .0
+        .iter()
+        .map(|c| f16_to_f32(u16::from_le_bytes(*c)))
         .collect()
 }
 
 /// Read U32 little-endian words from bytes.
 pub fn read_u32_le(raw: &[u8]) -> alloc::vec::Vec<u32> {
-    raw.chunks_exact(4)
-        .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+    raw.as_chunks::<4>()
+        .0
+        .iter()
+        .map(|c| u32::from_le_bytes(*c))
         .collect()
 }
 

@@ -67,7 +67,7 @@ fn isqrt_u128(n: u128) -> u128 {
         return 0;
     }
     let bits = 128 - n.leading_zeros();
-    let mut x: u128 = 1u128 << ((bits + 1) / 2);
+    let mut x: u128 = 1u128 << bits.div_ceil(2);
     loop {
         // n / x never overflows and iterates down to floor(sqrt(n)).
         let y = (x + n / x) >> 1;

@@ -276,7 +276,9 @@ fn read_manifest(path: &Path) -> Result<Manifest, Error> {
                 ));
             }
             let bytes = match sm.get("bytes") {
-                Some(Json::Int(v)) if *v > 0 && (*v as usize) % SHARD_ALIGN == 0 => *v as usize,
+                Some(Json::Int(v)) if *v > 0 && (*v as usize).is_multiple_of(SHARD_ALIGN) => {
+                    *v as usize
+                }
                 other => {
                     return Err(Error::refused(
                         &format!("{}.bytes", f),
@@ -289,7 +291,7 @@ fn read_manifest(path: &Path) -> Result<Manifest, Error> {
             };
             let data_offset = match sm.get("data_offset") {
                 Some(Json::Int(v))
-                    if *v > 0 && (*v as usize) % ALIGN == 0 && (*v as usize) < bytes =>
+                    if *v > 0 && (*v as usize).is_multiple_of(ALIGN) && (*v as usize) < bytes =>
                 {
                     *v as usize
                 }

@@ -45,7 +45,7 @@ fn fwht_row(row: &mut [f64], b: usize) {
 /// Normalized FWHT along the last axis of a row-major `[rows, cols]` FP64
 /// matrix, in blocks of `b` (divides each block by `sqrt(b)`).
 pub fn fwht_rows_f64(x: &mut [f64], rows: usize, cols: usize, b: usize) {
-    debug_assert!(cols % b == 0);
+    debug_assert!(cols.is_multiple_of(b));
     for r in 0..rows {
         fwht_row(&mut x[r * cols..(r + 1) * cols], b);
     }

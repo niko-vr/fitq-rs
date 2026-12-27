@@ -219,12 +219,12 @@ fn bench_decode_matrix(rng: &mut Rng) -> Vec<DecodeRow> {
         let s_row: Vec<f32> = (0..n).map(|i| 0.04 + i as f32 * 1e-6).collect();
         let mut out_s = vec![0f32; n * k];
         let mut out_v = vec![0f32; n * k];
-        decode_packed_matrix(&spec, &streams, n, k, unit, &s_row, None, &mut out_s).unwrap();
+        decode_packed_matrix(spec, &streams, n, k, unit, &s_row, None, &mut out_s).unwrap();
         let backend = simd::active_backend();
         if backend == Backend::Scalar {
             out_v.copy_from_slice(&out_s);
         } else {
-            simd::decode_packed_matrix(&spec, &streams, n, k, unit, &s_row, None, &mut out_v).unwrap();
+            simd::decode_packed_matrix(spec, &streams, n, k, unit, &s_row, None, &mut out_v).unwrap();
         }
         assert_eq!(
             out_s.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
@@ -233,14 +233,14 @@ fn bench_decode_matrix(rng: &mut Rng) -> Vec<DecodeRow> {
             spec.name
         );
         let dt_s = best(5, || {
-            decode_packed_matrix(&spec, &streams, n, k, unit, &s_row, None, &mut out_s).unwrap();
+            decode_packed_matrix(spec, &streams, n, k, unit, &s_row, None, &mut out_s).unwrap();
             std::hint::black_box(&out_s);
         });
         let dt_v = if backend == Backend::Scalar {
             dt_s
         } else {
             best(9, || {
-                simd::decode_packed_matrix(&spec, &streams, n, k, unit, &s_row, None, &mut out_v).unwrap();
+                simd::decode_packed_matrix(spec, &streams, n, k, unit, &s_row, None, &mut out_v).unwrap();
                 std::hint::black_box(&out_v);
             })
         };
@@ -306,6 +306,8 @@ fn main() {
     let active = simd::active_backend();
     let available = simd::available_backends();
     let measured = available.clone();
+    // On aarch64 neither AVX-512 nor the "not aarch64" NEON note is pushed.
+    #[allow(unused_mut)]
     let mut not_executed: Vec<&'static str> = Vec::new();
     #[cfg(target_arch = "x86_64")]
     if !simd::is_supported(Backend::Avx512) {
@@ -314,7 +316,7 @@ fn main() {
     #[cfg(not(target_arch = "aarch64"))]
     not_executed.push("neon");
 
-    let mut rng = Rng(0x0B0E_0001_54);
+    let mut rng = Rng(0x000B_0E00_0154);
 
     println!("fitq-rs bench: {} on {} (active backend: {})", m.rustc, m.cpu_model, active.name());
     println!("measuring unpack ...");

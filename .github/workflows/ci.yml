@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable, 1.89 or newer)
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Fetch conformance vectors
+        run: sh scripts/fetch_vectors.sh
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      # The aarch64 runner has NEON, so the NEON kernels are dispatched and
+      # compared against scalar in tests/simd.rs. Fail if NEON is not active.
+      - name: Assert NEON backend on aarch64
+        if: matrix.arch == 'aarch64'
+        run: |
+          out="$(cargo test --test simd backends_reported -- --nocapture)"
+          echo "$out"
+          echo "$out" | grep -q "active backend: neon"
+
+      - name: Build release library
+        run: cargo build --release
+
+      - name: Build no_std library
+        run: cargo build --no-default-features -p fitq-rs

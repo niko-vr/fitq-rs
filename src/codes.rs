@@ -151,14 +151,11 @@ impl CodeSpec {
         if cpad > 0 && (words[wc - 1] & ((1u32 << cpad) - 1)) != 0 {
             return false;
         }
-        if self.f_bits == 1 && ns % 8 == 4 {
-            if (words[wc + wf - 1] & 0xF0F0_F0F0) != 0 {
-                return false;
-            }
-        } else if self.f_bits == 3 && ns % 8 == 4 {
-            if ((words[wc + wf - 2] | words[wc + wf - 1]) & 0xC0C0_C0C0) != 0 {
-                return false;
-            }
+        if self.f_bits == 1 && ns % 8 == 4 && (words[wc + wf - 1] & 0xF0F0_F0F0) != 0 {
+            return false;
+        }
+        if self.f_bits == 3 && ns % 8 == 4 && ((words[wc + wf - 2] | words[wc + wf - 1]) & 0xC0C0_C0C0) != 0 {
+            return false;
         }
         true
     }

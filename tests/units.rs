@@ -124,10 +124,10 @@ fn ring_pad_bits_are_enforced() {
 
     // V=16 codes require nvals to be a multiple of 64 (ns a multiple of 4).
     let v16 = code_spec(Code::Fq0p5);
-    assert!(v16.ring_pad_bits_zero(&vec![0u32; 4], 256));
-    assert!(v16.ring_pad_bits_zero(&vec![0u32; 1], 64));
-    assert!(!v16.ring_pad_bits_zero(&vec![0u32; 2], 32));
-    assert!(!v16.ring_pad_bits_zero(&vec![0u32; 3], 96));
+    assert!(v16.ring_pad_bits_zero(&[0u32; 4], 256));
+    assert!(v16.ring_pad_bits_zero(&[0u32; 1], 64));
+    assert!(!v16.ring_pad_bits_zero(&[0u32; 2], 32));
+    assert!(!v16.ring_pad_bits_zero(&[0u32; 3], 96));
 
     // f_bits=3 tail ring of 32 values: ns = 8 steps -> 2 coarse + 3 fine words.
     let fq5 = code_spec(Code::Fq5);

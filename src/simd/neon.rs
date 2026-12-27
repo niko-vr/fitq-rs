@@ -203,7 +203,7 @@ pub unsafe fn a8_quantize_block128(
                 vmax = vmaxq_f32(av, vmax);
             }
             let mut amax = vmaxvq_f32(vmax);
-            if !(amax >= 0.0) {
+            if amax.is_nan() || amax < 0.0 {
                 amax = 0.0;
             }
             if amax < 1e-8 {

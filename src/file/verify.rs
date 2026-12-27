@@ -101,7 +101,7 @@ impl FitqFile {
             for name in tensors.keys() {
                 let locs = &part_locs[name];
                 let mut h = Sha256::new();
-                for (_, loc) in locs {
+                for loc in locs.values() {
                     let s = &shards[loc.shard].map.as_slice()[loc.off..loc.off + loc.len];
                     h.update(s);
                 }

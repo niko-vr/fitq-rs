@@ -170,21 +170,15 @@ pub fn inflate(data: &[u8]) -> Result<Vec<u8>, String> {
                             16 => {
                                 let prev = *lens.last().ok_or("deflate: repeat without first")?;
                                 let n = br.bits(2)? as usize + 3;
-                                for _ in 0..n {
-                                    lens.push(prev);
-                                }
+                                lens.extend(std::iter::repeat_n(prev, n));
                             }
                             17 => {
                                 let n = br.bits(3)? as usize + 3;
-                                for _ in 0..n {
-                                    lens.push(0);
-                                }
+                                lens.extend(std::iter::repeat_n(0, n));
                             }
                             18 => {
                                 let n = br.bits(7)? as usize + 11;
-                                for _ in 0..n {
-                                    lens.push(0);
-                                }
+                                lens.extend(std::iter::repeat_n(0, n));
                             }
                             _ => return Err("deflate: bad code-length symbol".into()),
                         }

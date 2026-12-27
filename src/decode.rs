@@ -30,6 +30,7 @@ pub fn q_row_to_weight(q: &[u8], spec: &CodeSpec, unit: f32, s_row: f32, out: &m
 /// Decode the `packed` streams `[K/16, N/16, W]` of an `[N, K]` matrix into
 /// the rotated-basis FP32 weights. When `q_out` is given, the unsigned code
 /// values `[N, K]` are written there too.
+#[allow(clippy::too_many_arguments)]
 pub fn decode_packed_matrix(
     spec: &CodeSpec,
     streams: &[u32],
@@ -142,6 +143,7 @@ pub fn decode_int8row(
 /// `packedrow` table `[R, d]`: each row is `floor(d / 256)` full 256-value
 /// pieces of `W` words plus an optional tail ring, decoded as `packed` with
 /// `s_row := fp32(scale)`.
+#[allow(clippy::too_many_arguments)]
 pub fn decode_packedrow(
     spec: &CodeSpec,
     streams: &[u32],
@@ -219,7 +221,7 @@ pub struct A8 {
 /// Block-128 dynamic INT8 activation quantization, exact FP32 operation order
 /// with ties-to-even rounding and a `1e-8` floor on `amax` (FORMAT.md section 4).
 pub fn a8_quantize_block128(x_rot: &[f32], m: usize, k: usize, block: usize) -> Result<A8, Error> {
-    if block == 0 || k % block != 0 || x_rot.len() != m * k {
+    if block == 0 || !k.is_multiple_of(block) || x_rot.len() != m * k {
         return Err(Error::format(alloc::format!(
             "A8: K={} is not divisible by block size {} or input has the wrong size",
             k, block
@@ -307,6 +309,7 @@ pub fn block_dot_s8_from_u8(dot_u8: &[i32], block_sum: &[i32], m: usize, nb: usi
 /// Factored-centre epilogue for one code over `m` batch rows and `r` output
 /// rows: returns `y_rot[m, r]` in FP32 (FORMAT.md section 2.2, computed in FP64
 /// like the reference: `s_row * unit * (sum_b scale_b * dot - centre * sum_b scale_b * sum_a_b)`).
+#[allow(clippy::too_many_arguments)]
 pub fn factored_centre_epilogue(
     dot_u8: &[i32],
     x_scale: &[f32],
