@@ -353,13 +353,11 @@ pub(super) fn check_record(name: &str, rec: &Json, n_shards: usize) -> Result<Te
             }
         }
     }
-    if kind == Kind::Int8Row {
-        if shape.len() != 2 || shape[0] < 1 || shape[1] < 1 {
-            return Err(Error::refused(
-                &format!("{}.shape", f),
-                format!("{:?} is not [R, d] with R, d >= 1", shape),
-            ));
-        }
+    if kind == Kind::Int8Row && (shape.len() != 2 || shape[0] < 1 || shape[1] < 1) {
+        return Err(Error::refused(
+            &format!("{}.shape", f),
+            format!("{:?} is not [R, d] with R, d >= 1", shape),
+        ));
     }
     if kind == Kind::Exact {
         let dt_name = rec.get("dtype").and_then(|x| x.as_str()).ok_or_else(|| {
