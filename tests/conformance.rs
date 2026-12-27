@@ -179,7 +179,7 @@ fn check_tensor(fq: &FitqFile, name: &str, e: &Json, report: &mut Report) {
                 let exp_b64 = e.get("orig_f32_b64").unwrap().as_str().unwrap();
                 let raw = base64_decode(exp_b64);
                 let exp_f: Vec<f32> = raw
-                    .chunks_exact(4)
+                    .as_chunks::<4>().0.iter()
                     .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
                     .collect();
                 let (rows, cols) = (dec.shape[0], dec.shape[1]);
