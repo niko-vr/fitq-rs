@@ -145,7 +145,12 @@ pub fn build_json(r: &Results) -> String {
         "    \"compiled_not_executed\": [{}],",
         r.not_executed.iter().map(|b| format!("\"{}\"", b)).collect::<Vec<_>>().join(", ")
     );
-    s.push_str("    \"notes\": \"Dispatch is runtime feature detection (std::is_x86_feature_detected!). Kernels for AVX-512 and NEON are compiled and type-checked in this repository (cargo check --target aarch64-unknown-linux-gnu; AVX-512 intrinsics compiled on x86_64), but this machine cannot execute them, so no AVX-512 or NEON numbers are reported.\"\n");
+    let _ = writeln!(
+        s,
+        "    \"notes\": \"Dispatch is runtime feature detection (std::is_x86_feature_detected!). Measured backends on this machine: {}. Compiled but not executed here: {}.\"",
+        r.measured.join(", "),
+        if r.not_executed.is_empty() { "none".to_string() } else { r.not_executed.join(", ") }
+    );
     s.push_str("  },\n");
 
     // unpack
@@ -295,8 +300,12 @@ pub fn build_json(r: &Results) -> String {
     s.push_str("  },\n");
 
     s.push_str("  \"not_measured\": [\n");
-    s.push_str("    \"AVX-512 kernel throughput: this CPU has no AVX-512, so the AVX-512 kernels are compile-checked only (see backends.compiled_not_executed).\",\n");
-    s.push_str("    \"NEON kernel throughput: these builds run on x86_64; the NEON kernels are compile-checked with cargo check --target aarch64-unknown-linux-gnu only.\",\n");
+    if r.not_executed.contains(&"avx512") {
+        s.push_str("    \"AVX-512 kernel throughput: this CPU has no AVX-512, so the AVX-512 kernels are compile-checked only (see backends.compiled_not_executed).\",\n");
+    }
+    if r.not_executed.contains(&"neon") {
+        s.push_str("    \"NEON kernel throughput: the NEON kernels were not executed on this machine (see backends.compiled_not_executed).\",\n");
+    }
     s.push_str("    \"C99 scalar reference comparison: no C99 reference decoder exists upstream at the pinned commit.\",\n");
     s.push_str("    \"Real model checkpoints: token throughput uses synthetic packed weights with published matrix shapes (no Qwen or Llama checkpoint is committed or downloaded).\",\n");
     s.push_str("    \"Multi-threaded scaling: every number is single-threaded.\"\n");
