@@ -176,6 +176,7 @@ fn c_example_compiles_and_runs() {
         return;
     };
     let output = Command::new(&out_bin)
+        .env_remove("LD_LIBRARY_PATH")
         .arg(&dir)
         .arg(PACKED_TENSOR)
         .output()
@@ -190,7 +191,11 @@ fn c_example_compiles_and_runs() {
     println!("C example built with {} and ran:\n{}", cc, stdout.trim());
 
     // Also run the auto-pick path (no tensor name argument).
-    let output = Command::new(&out_bin).arg(&dir).output().expect("run the C example");
+    let output = Command::new(&out_bin)
+        .env_remove("LD_LIBRARY_PATH")
+        .arg(&dir)
+        .output()
+        .expect("run the C example");
     assert!(output.status.success(), "C example (auto-pick) failed: {}", String::from_utf8_lossy(&output.stderr));
     let _ = Path::new(&out_bin);
 }
