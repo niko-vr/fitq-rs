@@ -23,7 +23,9 @@ Zero-dependency Rust decoder for **FITQ 2.0** — 0.5–6.0 bits-per-weight trel
 | C ABI (`capi/src/tests.rs`) | exported symbols, error paths, and the C example built with `cc` and run against `libfitq_rs.so` |
 | Python (`python/tests/test_fitq_rs.py`) | 5 tests green against the built shared library |
 | `cargo test` | all tests green, zero warnings |
-| `cargo build --no-default-features` | builds `no_std` (`core` + `alloc` only) |
+| `cargo clippy --workspace --all-targets -- -D warnings` | clean, zero warnings |
+| `cargo build --no-default-features` | core library builds `no_std` (`core` + `alloc` only); C ABI stub exports only `fitq_rs_active_backend` |
+| CI (`.github/workflows/ci.yml`) | GitHub Actions on `ubuntu-24.04` (x86_64) and `ubuntu-24.04-arm` (aarch64): clippy, tests, active NEON check on aarch64 |
 
 ## Quick start
 
@@ -52,7 +54,7 @@ The tests use the official `vectors_v2/` from Morrowmake/fitq, pinned to commit 
 
 - **Dispatch is at run time** with `std::is_x86_feature_detected!` / `std::arch::is_aarch64_feature_detected!`; `simd::active_backend()`, `simd::available_backends()` and `simd::is_supported()` report what this CPU can run. Without the `std` feature, the compile-time `cfg!(target_feature = ...)` decides.
 - **Bit-exactness.** SIMD kernels use the same integer arithmetic (32-bit wrapping multiplies, byte-lane packing, exact `i32` dot products) and the same FP32 rounding points as the scalar path; no FMA contraction is introduced. `tests/simd.rs` compares every supported backend against scalar for all 15 codes and all valid ring sizes, plus random and edge-case A8 inputs (zeros, 1e-8 floor, ties, saturation, infinities, NaN).
-- **AVX-512 and NEON are compile-checked only on an AVX2 machine.** The AVX-512 kernels compile on x86_64 (`cargo check`, `cargo test --no-run`), the NEON kernels compile with `cargo check --target aarch64-unknown-linux-gnu`; a CPU without AVX-512 never selects them, so no AVX-512 or NEON numbers are reported below.
+- **AVX-512 and NEON are not executed on an AVX2 machine.** On x86_64 the AVX-512 kernels compile and are selected only when the CPU reports AVX-512F+BW+VL. On the aarch64 CI runner (`ubuntu-24.04-arm`) NEON is the active backend and all NEON comparisons against scalar run there; locally the NEON kernels are compile-checked with `cargo check --target aarch64-unknown-linux-gnu`.
 
 ## Benchmarks
 
@@ -211,7 +213,7 @@ The C ABI in [`fitq_rs.h`](fitq_rs.h) is small and stable:
 | `fitq_rs_decode_f32(h, name, out, len)` | original-basis FP32 weights, bit-exact |
 | `fitq_rs_decode_u8(h, name, out, len)` | stored codes/bytes (`packed`: `q` per weight) |
 
-Errors return `NULL` or `-1` and set the thread-local message; strings returned by the library are borrowed and must not be freed.
+Errors return `NULL` or `-1` and set the thread-local message; strings returned by the library are borrowed and must not be freed. Panics in Rust are caught with `catch_unwind` and reported as errors, because no Cargo profile sets `panic = "abort"`.
 
 ### Python
 
@@ -233,7 +235,7 @@ with fitq_rs.FitqFile("vectors_v2/single") as fq:
 The decoder core (`codes`, `decode`, `hadamard`, `fp`, `json`, `math`, `sha256`, `simd` with compile-time target features) needs only `core` + `alloc`:
 
 ```bash
-cargo build --no-default-features            # workspace: core lib + no_std capi stub
+cargo build --no-default-features            # workspace: no_std core lib + C ABI stub
 cargo build --no-default-features -p fitq-rs # core library alone
 ```
 
@@ -241,7 +243,7 @@ The file reader (`fitq_rs::file`, `FitqFile`, `mmap`) and the full C ABI are beh
 
 ## Layout
 
-`src/codes.rs` (15-code table and ring layout), `src/decode.rs` (all six kinds, A8, epilogue), `src/hadamard.rs`, `src/fp.rs`, `src/file/` (manifest, shards, mmap, integrity), `src/json.rs`, `src/sha256.rs`, `src/math.rs`, `src/simd/` (`mod.rs`, `scalar.rs`, `avx2.rs`, `avx512.rs`, `neon.rs`), `src/bin/fitq_rs_bench/` (harness → `evidence/fitq_rs_cpu_bench.json`), `capi/` (C ABI crate), `fitq_rs.h`, `python/`, `examples/`, `evidence/`, `scripts/fetch_vectors.sh`, `tests/`, `benches/decode.rs`.
+`src/codes.rs` (15-code table and ring layout), `src/decode.rs` (all six kinds, A8, epilogue), `src/hadamard.rs`, `src/fp.rs`, `src/file/` (manifest, shards, mmap, integrity), `src/json.rs`, `src/sha256.rs`, `src/math.rs`, `src/simd/` (`mod.rs`, `scalar.rs`, `avx2.rs`, `avx512.rs`, `neon.rs`), `src/bin/fitq_rs_bench/` (harness → `evidence/fitq_rs_cpu_bench.json`), `capi/` (C ABI crate), `fitq_rs.h`, `python/`, `examples/`, `evidence/`, `scripts/fetch_vectors.sh`, `tests/`, `benches/decode.rs`, `.github/workflows/ci.yml`.
 
 ## What is validated on open
 
@@ -249,7 +251,7 @@ The file reader (`fitq_rs::file`, `FitqFile`, `mmap`) and the full C ABI are beh
 
 ## Limits
 
-- **AVX-512 and NEON are not executed here.** Both kernel sets compile (AVX-512 on x86_64, NEON via `cargo check --target aarch64-unknown-linux-gnu`) and are covered by `tests/simd.rs` on any CPU that reports the feature, but the benchmark numbers are scalar vs AVX2 only.
+- **AVX-512 and NEON are not executed on the benchmark machine.** Both kernel sets compile (AVX-512 on x86_64, NEON via `cargo check --target aarch64-unknown-linux-gnu`) and are covered by `tests/simd.rs` on any CPU that reports the feature; the NEON tests run in CI on `ubuntu-24.04-arm`. The benchmark numbers are scalar vs AVX2 only.
 - **Scalar fallback is the reference.** Every SIMD path dispatches around bit-exact integer/FP32 kernels; on unknown CPUs (or without `std` and matching target features) the scalar kernels run. The scalar path is unchanged from the conformance suite and stays bit-identical to `vectors_v2/`.
 - **Token throughput is a kernel bound on synthetic weights**, not an inference engine result: no attention, KV cache, norms, sampling, embeddings, real checkpoints or disk I/O. Shapes are the published Qwen2.5-0.5B and Llama-3-8B configurations.
 - **No C99 reference comparison exists**: upstream Morrowmake/fitq has no C99 decoder at the pinned commit. The scalar baseline in the tables is this crate's own scalar kernel.
