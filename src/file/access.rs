@@ -63,8 +63,8 @@ impl FitqFile {
                 if pn == "s_row" {
                     let mut any_inf = false;
                     let mut any_zero = false;
-                    for c in raw.chunks_exact(4) {
-                        let u = u32::from_le_bytes([c[0], c[1], c[2], c[3]]);
+                    for c in raw.as_chunks::<4>().0 {
+                        let u = u32::from_le_bytes(*c);
                         let exp = (u >> 23) & 0xFF;
                         any_inf |= exp == 0xFF;
                         any_zero |= exp == 0;
@@ -84,8 +84,8 @@ impl FitqFile {
                 } else {
                     let mut any_inf = false;
                     let mut any_zero = false;
-                    for c in raw.chunks_exact(2) {
-                        let b = u16::from_le_bytes([c[0], c[1]]);
+                    for c in raw.as_chunks::<2>().0 {
+                        let b = u16::from_le_bytes(*c);
                         any_inf |= (b & 0x7C00) == 0x7C00;
                         any_zero |= (b & 0x7FFF) == 0;
                     }
@@ -143,13 +143,14 @@ impl FitqFile {
                 }
             }
         }
-        if tr.kind == Kind::Exact && tr.dtype == Some(DType::Bool) {
-            if self.part(name, "data")?.iter().any(|&b| b > 1) {
-                return Err(Error::refused(
-                    &format!("{}.parts['data']", f),
-                    "BOOL byte other than 0 or 1",
-                ));
-            }
+        if tr.kind == Kind::Exact
+            && tr.dtype == Some(DType::Bool)
+            && self.part(name, "data")?.iter().any(|&b| b > 1)
+        {
+            return Err(Error::refused(
+                &format!("{}.parts['data']", f),
+                "BOOL byte other than 0 or 1",
+            ));
         }
         Ok(())
     }
