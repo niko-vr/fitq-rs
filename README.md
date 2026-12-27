@@ -12,7 +12,7 @@ Zero-dependency Rust decoder and conformance suite for **FITQ 2.0** — 0.5–6.
 - **Built-in rotations.** Normalized Sylvester Hadamard blocks and original-basis unrotation in FP64, rounded once to FP32.
 - **Block-128 `A8`.** Dynamic INT8 activation quantization with the normative FP32 operation order (ties-to-even, `1e-8` floor) and the factored-centre epilogue.
 
-The format itself is documented in the upstream [FORMAT.md](https://github.com/Morrowmake/fitq/blob/ee2a20dc321319ad942fbe9fa86219058e3b3c4d/FORMAT.md) (Morrowmake/fitq, Apache-2.0), and the conformance vectors `vectors_v2/` come from the same source. Both are fetched on demand at a pinned commit and are not tracked in git (see [Tests](#tests)).
+The format itself is documented in the upstream [FORMAT.md](https://github.com/Morrowmake/fitq/blob/ee2a20dc321319ad942fbe9fa86219058e3b3c4d/FORMAT.md) (Morrowmake/fitq, CC BY 4.0), and the conformance vectors `vectors_v2/` come from the same source. Both are fetched on demand at a pinned commit and are not tracked in git (see [Tests](#tests)).
 
 ## Status
 
@@ -121,7 +121,7 @@ cargo test -- --nocapture  # also prints the conformance totals
 The tests use the official `vectors_v2/` from Morrowmake/fitq, pinned to commit `ee2a20dc321319ad942fbe9fa86219058e3b3c4d`. Lookup order:
 
 1. `$FITQ_RS_VECTORS` if set;
-2. `vectors_v2/` in the crate root, created by `scripts/fetch_vectors.sh` (about 1.4 MB, Apache-2.0, untracked);
+2. `vectors_v2/` in the crate root, created by `scripts/fetch_vectors.sh` (about 1.4 MB, CC BY 4.0, untracked);
 3. otherwise the tests download the pinned files with `curl` into `target/fitq-vectors/`.
 
 Every vector file is verified against the SHA-256 of the pinned commit before it is used, so a stale or tampered copy fails loudly. After the first fetch the tests run offline.
@@ -179,4 +179,6 @@ Also timed in the same run: all 15 packed tensors of `vectors_v2/e2e_256x512` (1
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). `FORMAT.md` and `vectors_v2/` are copied from the upstream FITQ project (Apache-2.0); their notices are kept in those files.
+The `fitq-rs` code is licensed under Apache-2.0. See [LICENSE](LICENSE).
+
+This crate implements the FITQ 2.0 format specified by [Morrowmake/fitq](https://github.com/Morrowmake/fitq). The upstream specification `FORMAT.md` and the conformance vectors `vectors_v2/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Morrowmake; they are fetched on demand and not redistributed in this repository.

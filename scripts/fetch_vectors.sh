@@ -9,7 +9,7 @@
 #   FORMAT.md     -> ./FORMAT.md
 #   vectors_v2/   -> ./vectors_v2 (or $1)
 #
-# Both are Apache-2.0 and stay untracked in this repository; every file is
+# Both are CC BY 4.0 and stay untracked in this repository; every file is
 # verified against the SHA-256 of the pinned commit. `cargo test` also
 # downloads the vectors on demand into target/fitq-vectors/ when vectors_v2/
 # is absent.
@@ -81,4 +81,4 @@ else
     echo "fetched FORMAT.md"
 fi
 
-echo "FORMAT.md and vectors_v2 ready in $DEST (Morrowmake/fitq $COMMIT, Apache-2.0)"
+echo "FORMAT.md and vectors_v2 ready in $DEST (Morrowmake/fitq $COMMIT, CC BY 4.0)"

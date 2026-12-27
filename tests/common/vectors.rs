@@ -67,7 +67,7 @@ fn verify_vectors(dir: &Path) {
 
 fn download_vectors(dest: &Path) {
     eprintln!(
-        "vectors_v2/ not present in the crate; downloading the official FITQ 2.0 vectors (Morrowmake/fitq {}, Apache-2.0) into {}",
+        "vectors_v2/ not present in the crate; downloading the official FITQ 2.0 vectors (Morrowmake/fitq {}, CC BY 4.0) into {}",
         &VECTORS_COMMIT[..12],
         dest.display()
     );
