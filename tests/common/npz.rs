@@ -109,14 +109,14 @@ impl Npy {
     pub fn as_f32(&self) -> Vec<f32> {
         assert_eq!(self.descr, "<f4", "dtype");
         self.data
-            .chunks_exact(4)
+            .as_chunks::<4>().0.iter()
             .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
             .collect()
     }
     pub fn as_i32(&self) -> Vec<i32> {
         assert_eq!(self.descr, "<i4", "dtype");
         self.data
-            .chunks_exact(4)
+            .as_chunks::<4>().0.iter()
             .map(|c| i32::from_le_bytes([c[0], c[1], c[2], c[3]]))
             .collect()
     }
