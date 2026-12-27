@@ -127,7 +127,7 @@ fn bench_gemv(measured: &[Backend], rng: &mut Rng) -> (usize, usize, usize, Vec<
         let iters = if b == Backend::Scalar { reps } else { 15 };
         let dt = best(iters, || {
             simd::gemv_s8_with(b, &x, k, &w, n, &mut out).unwrap();
-            std::hint::black_box(out.as_slice());
+            std::hint::black_box(&out);
         });
         if b == Backend::Scalar {
             reference.copy_from_slice(&out);
@@ -158,7 +158,7 @@ fn bench_gemm(measured: &[Backend], rng: &mut Rng) -> (usize, usize, usize, usiz
         let iters = if b == Backend::Scalar { reps } else { 9 };
         let dt = best(iters, || {
             simd::gemm_s8_with(b, &x, m, k, &w, n, &mut out).unwrap();
-            std::hint::black_box(out.as_slice());
+            std::hint::black_box(&out);
         });
         if b == Backend::Scalar {
             reference.copy_from_slice(&out);
