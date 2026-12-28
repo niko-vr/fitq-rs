@@ -200,7 +200,9 @@ pub unsafe fn a8_quantize_block128(
             for i in 0..32 {
                 let v = vld1q_f32(xs.add(i * 4));
                 let av = vabsq_f32(v);
-                vmax = vmaxq_f32(av, vmax);
+                // Scalar `if a > amax` ignores NaN lanes. AArch64 FMAX
+                // propagates NaN, so use FMAXNM to match the scalar amax.
+                vmax = vmaxnmq_f32(av, vmax);
             }
             let mut amax = vmaxvq_f32(vmax);
             if amax.is_nan() || amax < 0.0 {
