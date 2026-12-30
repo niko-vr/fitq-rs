@@ -215,6 +215,28 @@ The C ABI in [`fitq_rs.h`](fitq_rs.h) is small and stable:
 
 Errors return `NULL` or `-1` and set the thread-local message; strings returned by the library are borrowed and must not be freed. Panics in Rust are caught with `catch_unwind` and reported as errors, because no Cargo profile sets `panic = "abort"`.
 
+### cargo-c
+
+The `capi` crate carries [cargo-c](https://github.com/lu-zero/cargo-c) metadata, so the C library, header and pkg-config file can be built and installed with cargo-c instead of a manual `cc` step. The header is hand-written (`fitq_rs.h` at the repository root), so header generation is disabled and the file is installed as an asset:
+
+```toml
+[package.metadata.capi.header]
+generation = false
+name = "fitq_rs"
+subdirectory = ""
+
+[package.metadata.capi.install.include]
+asset = [{ from = "../fitq_rs.h", to = "." }]
+```
+
+```bash
+cargo cinstall --release --prefix "$HOME/.local"
+cc -O2 examples/c/decode_example.c -o decode_example \
+   $(PKG_CONFIG_PATH=$HOME/.local/lib64/pkgconfig pkg-config --cflags --libs fitq_rs)
+```
+
+This installs `include/fitq_rs.h`, `lib64/libfitq_rs.so` (with the `so.0.1` SONAME links), `lib64/libfitq_rs.a` and `lib64/pkgconfig/fitq_rs.pc`.
+
 ### Python
 
 ```python

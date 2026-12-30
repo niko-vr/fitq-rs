@@ -10,6 +10,7 @@ publish = false
 [features]
 default = ["std"]
 std = ["fitq-rs/std"]
+capi = []
 
 [dependencies]
 fitq-rs = { path = "..", default-features = false }
@@ -17,3 +18,12 @@ fitq-rs = { path = "..", default-features = false }
 [lib]
 name = "fitq_rs"
 crate-type = ["cdylib", "staticlib"]
+
+
+[package.metadata.capi.header]
+generation = false
+name = "fitq_rs"
+subdirectory = ""
+
+[package.metadata.capi.install.include]
+asset = [{ from = "../fitq_rs.h", to = "." }]
